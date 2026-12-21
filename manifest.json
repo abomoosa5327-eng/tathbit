@@ -1,0 +1,15 @@
+{
+  "name": "تثبيت — أدعية النبي ﷺ",
+  "short_name": "تثبيت",
+  "lang": "ar",
+  "dir": "rtl",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#EFE2C0",
+  "theme_color": "#EFE2C0",
+  "description": "أدعية النبي ﷺ الصوتية: حدّد مقطعًا من الدعاء وكرّره بعدد تحدده.",
+  "icons": [
+    { "src": "icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any maskable" }
+  ]
+}
