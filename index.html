@@ -1,42 +1,32 @@
 <!DOCTYPE html>
-<html lang="ar" dir="rtl">
+<html lang="ar" dir="rtl" data-theme="light">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>تثبيت — أدعية النبي ﷺ</title>
-<meta name="description" content="أدعية النبي ﷺ الصوتية: اختر مقطعًا من الدعاء وكرّره بعدد تحدده، مع شرح الحديث من كتب أهل السنة.">
+<title>تثبيت</title>
+<meta name="description" content="أدعية النبي ﷺ الصوتية مصنّفة في أبواب: حدّد مقطعًا من الدعاء بالسحب وكرّره بعدد تحدده، مع شرح الحديث من كتب أهل السنة.">
 <meta name="theme-color" content="#EFE2C0">
 <meta name="apple-mobile-web-app-title" content="تثبيت">
 <meta name="application-name" content="تثبيت">
 <link rel="manifest" href="manifest.json">
 <link rel="icon" href="icon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="style.css">
+<script>
+  (function(){
+    try{
+      var t = localStorage.getItem('tathbit-theme');
+      if(!t) t = (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) ? 'dark' : 'light';
+      document.documentElement.setAttribute('data-theme', t);
+      var m = document.querySelector('meta[name="theme-color"]');
+      if(m) m.setAttribute('content', t === 'dark' ? '#0F151B' : '#EFE2C0');
+    }catch(e){}
+  })();
+</script>
 </head>
 <body>
-<div class="wrap">
-  <header class="site-head">
-    <div class="brand-row">
-      <div class="logo" aria-hidden="true">
-        <svg viewBox="0 0 48 48" width="44" height="44"><rect x="3" y="3" width="42" height="42" rx="13" fill="#0B3A6A"/><path d="M16 15h16M16 24h16M16 33h10" stroke="#EFE2C0" stroke-width="3.4" stroke-linecap="round"/><circle cx="34" cy="33" r="3.2" fill="#C8A24A"/></svg>
-      </div>
-      <div>
-        <h1 class="brand">تثبيت</h1>
-        <p class="tagline">أدعية النبي ﷺ — حدّد مقطعك وكرّره بعدد</p>
-      </div>
-    </div>
-  </header>
-
-  <section class="howto" id="howto">
-    <p>اضغط على أول كلمة في الدعاء ثم على آخر كلمة تحدّد بها المقطع، ثم اكتب عدد التكرارات واضغط «كرّر المقطع». وإذا أردت الدعاء كله فاكتب العدد في «كرّر الدعاء».</p>
-  </section>
-
-  <main id="duas"></main>
-
-  <footer class="site-foot">
-    <p>تثبيت — أدعية النبي ﷺ</p>
-  </footer>
-</div>
+<div id="app" class="app"></div>
 <script src="data/duas.js"></script>
+<script src="data/adhkar.js"></script>
 <script src="app.js"></script>
 </body>
 </html>
