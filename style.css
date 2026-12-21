@@ -32,9 +32,10 @@ body{
 /* header */
 .site-head{padding:10px 4px 4px}
 .brand-row{display:flex;align-items:center;gap:11px;min-width:0}
+.brand-row>div:last-child{min-width:0;flex:1 1 auto;overflow:hidden}
 .logo{flex:0 0 auto;line-height:0}
 .brand{margin:0;font-size:32px;font-weight:800;color:var(--navy);letter-spacing:-.5px;line-height:1.15}
-.tagline{margin:3px 0 0;font-size:13.5px;color:var(--muted);font-weight:500;line-height:1.5}
+.tagline{margin:3px 0 0;font-size:13.5px;color:var(--muted);font-weight:500;line-height:1.5;overflow-wrap:anywhere}
 
 .howto{background:var(--cream2);border:1px solid var(--line);border-radius:16px;padding:12px 14px;margin:14px 0 4px}
 .howto p{margin:0;font-size:14.5px;line-height:1.8;color:#4A4335}
@@ -127,6 +128,12 @@ body{
 .site-foot{text-align:center;color:var(--muted);font-size:13px;margin-top:26px}
 .hint{font-size:12.5px;color:var(--muted);margin:8px 2px 0;line-height:1.7}
 
+@media (max-width:360px){
+  .brand{font-size:25px}
+  .tagline{font-size:12px;line-height:1.4}
+  .logo svg{width:36px;height:36px}
+  .howto p{font-size:13.5px}
+}
 @media (max-width:420px){
   .brand{font-size:29px}
   .dua-text{font-size:26px;line-height:2.1}
