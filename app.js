@@ -527,7 +527,9 @@
   };
 
   DuaScreen.prototype.duration = function () {
-    return (this.audio && isFinite(this.audio.duration)) ? this.audio.duration : (this.dua.duration || 0);
+    var d = (this.audio && isFinite(this.audio.duration)) ? this.audio.duration : (this.dua.duration || 0);
+    if (this.dua.playEnd && this.dua.playEnd > 0 && this.dua.playEnd < d) d = this.dua.playEnd;
+    return d;
   };
 
   DuaScreen.prototype.setPlayIcon = function (playing) {
