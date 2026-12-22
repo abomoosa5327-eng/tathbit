@@ -1,6 +1,9 @@
 (function () {
   'use strict';
 
+  var RATE = 1;
+  try { var _r = parseFloat(localStorage.getItem('tathbit-rate')); if (_r >= 0.5 && _r <= 1) RATE = _r; } catch (e) {}
+
   var DUAS = window.DUAS || [];
   var byId = {};
   DUAS.forEach(function (d) { byId[d.id] = d; });
@@ -357,6 +360,24 @@
     player.appendChild(playBtn); player.appendChild(seekWrap);
     root.appendChild(player);
 
+    var speedRow = el('div', 'row speed-row');
+    speedRow.appendChild(el('span', 'label', 'السرعة'));
+    var chips = [];
+    [[1, 'عادي'], [0.75, 'أبطأ']].forEach(function (pair) {
+      var b = el('button', 'chip' + (RATE === pair[0] ? ' on' : ''), pair[1]);
+      b.type = 'button';
+      b.setAttribute('aria-label', 'سرعة التشغيل ' + pair[1]);
+      b.addEventListener('click', function () {
+        RATE = pair[0];
+        try { localStorage.setItem('tathbit-rate', String(RATE)); } catch (e) {}
+        if (self.audio) { try { self.audio.playbackRate = RATE; } catch (e) {} }
+        chips.forEach(function (c) { c.classList.toggle('on', c === b); });
+      });
+      chips.push(b);
+      speedRow.appendChild(b);
+    });
+    root.appendChild(speedRow);
+
     var hint = el('p', 'hint', 'اسحب صباعك من أول كلمة لآخر كلمة تحدّد المقطع، أو اضغط على الكلمة الأولى ثم الأخيرة.');
     root.appendChild(hint);
 
@@ -495,11 +516,12 @@
     var self = this;
     var a = new Audio();
     a.preload = 'metadata';
+    a.playbackRate = RATE;
     a.src = this.dua.audio;
     a.addEventListener('loadedmetadata', function () { self.ui.tDur.textContent = fmt(a.duration); });
     a.addEventListener('ended', function () { self.onBoundary(); });
     a.addEventListener('pause', function () { if (!a.ended) self.setPlayIcon(false); });
-    a.addEventListener('play', function () { self.setPlayIcon(true); self.loop(); });
+    a.addEventListener('play', function () { try { a.playbackRate = RATE; } catch (e) {} self.setPlayIcon(true); self.loop(); });
     this.audio = a;
     return a;
   };
@@ -668,14 +690,14 @@
   DuaScreen.prototype.wordAt = function (t) {
     var w = this.words;
     if (!w.length) return -1;
-    var lo = 0, hi = w.length - 1;
+    if (t < w[0].s) return -1;
+    var lo = 0, hi = w.length - 1, res = 0;
     while (lo <= hi) {
       var mid = (lo + hi) >> 1;
-      if (t < w[mid].s) hi = mid - 1;
-      else if (t > w[mid].e) lo = mid + 1;
-      else return mid;
+      if (w[mid].s <= t) { res = mid; lo = mid + 1; }
+      else hi = mid - 1;
     }
-    return -1;
+    return res;
   };
 
   DuaScreen.prototype.wordFromPoint = function (x, y) {
