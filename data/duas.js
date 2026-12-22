@@ -5229,7 +5229,7 @@ window.DUAS = [
   "id": "v1-khayr-ma",
   "title": "اللهم إني أسألك من خير ما سألك عبدك ونبيك",
   "audio": "audio/v1-khayr-ma.mp3",
-  "duration": 34.54,
+  "duration": 35.5,
   "words": [
    {
     "w": "اللهم",
@@ -5498,7 +5498,8 @@ window.DUAS = [
    "gradeUrl": "https://dorar.net/hadith/sharh/78392"
   },
   "src": "v1",
-  "cat": "jami"
+  "cat": "jami",
+  "playEnd": 34.45
  },
  {
   "id": "v1-shahada",
